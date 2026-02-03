@@ -1,0 +1,503 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .map-iframe {
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0" border="1">
+        <tbody>
+            <tr>
+                <td width="30%">
+                    <img src="data:image/png;base64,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" alt=" TAP ACADEMY LOGO" width="70" height="80">
+                    <h3>Website built by Supriya</h3>
+                </td>
+                <td align="right">
+                    <a href="#about">About</a>
+                    <a href="#importance">Importance</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#trainer">trainer</a>
+                    <a href="#website">website</a>
+                    <a href="#location">Location</a>
+                    <a href="#playlist">Playlist</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <!--navigation bar---->
+    <br>
+    <br>
+    <br>
+    <!--hero section-->
+    <center>
+        <h3>EDTECH EXCELLENCE</h3>
+        <h1>Master HTML with Tap Academy</h1>
+        <p>
+            Being your wb development journey with the foundation of the internet
+            <br>
+            Learn HTML from
+            <b>Trainer Harshit Sir</b>
+            and build real-world Projects.
+        </p>
+        <br>
+        <a href="#projects"><b>[ View my Projects]</b></a>
+
+        <a href="#importance"><b>[ Importance of HTML]</b></a>
+        <br>
+        <br>
+        <br>
+        <!--starts-->
+        <table width="60%" cellpadding="20" cellspacing="5" border="2">
+            <tbody>
+                <tr>
+                    <th width="33%">
+                        <h2>6+</h2>
+                        <small>PROJECTS BUILD</small>
+                    </th>
+                    <th width="33%">
+                        <h2>100%</h2>
+                        <small>PURE HTML</small>
+                    </th>
+                    <th width="33%">
+                        <h2>∞</h2>
+                        <small>Hours of Content</small>
+                    </th>
+                </tr>
+            </tbody>
+        </table>    
+    </center>
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <!--about section-->
+    <a name="about"></a>
+    <center>
+        <h4>--- ABOUT HE COURSE ---</h4>
+        <h1>What is Html?</h1>
+        <br>
+        <table width="80%" cellpadding="20" cellspacing="0" border="1">
+            <tbody>
+                <tr>
+                    <td width="30%" align="center" valign="middle">
+                        <h1>🌐</h1>
+                        <h1></></h1>
+                    </td>
+                    <td width="70%" valign="top">
+                        <h3>HyperText Markup Language</h3>
+                        <p>HTML is the 
+                            <b>backbone of the every website</b>
+                            on the internet.It's a markup language that defines the structure and content of web pages. Every wbsite you visit-from Google to Instagram, form e-commerce stores to online anking portals - is built upon HTML.
+                        </p>
+                        <p>
+                            At 
+                            <b> TAP ACADEMY</b>
+                            , we believe in learning by doing . Under the guidance of <b>Trainer Harshit Sir </b>
+                            ,you'll not only understand HTML concepts but also apply them through hands-on projects.
+                        </p>
+                        <br>
+                        <table cellpadding="10" cellspacing="5" border="1">
+                            <tbody>
+                                <tr>
+                                    <td>Semantic Elements</td>
+                                    <td>Forms & Input</td>
+                                    <td>Tables & Lists</td>
+                                    <td>Multimedia</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>    
+    </center>
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <!--<a name="contact"></a>-->
+    <a name="importance"></a>
+    <center>
+        <h4 >--- WHY IT MATTERS ---</h4>
+        <h1> Importance of HTML in real World</h1>
+        <br>
+        <br>
+        <table width="90%" cellpadding="0" cellspacing="15">
+            <tbody>
+                <tr>
+                    <!--card 1-->
+                    <td width="33" valign="top">
+                        <table width="100%" cellpadding="20" border="2">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <h2>👜</h2>
+                                        <h3>Gateway to Web Development</h3>
+                                        <p>
+                                        <small>HTML is the first step in every web developer's jounery. Whether you want to become a front-end developer, full-stack engineer, or UX designer - HTML knowlwdge is essential</small>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+
+                <!--card2-->
+                <td width="33%" valign="top">
+                    <table width="100%" cellpadding="20" border="2">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h2>🌐</h2>
+                                <h3>Universal Language of the Web</h3>
+                                <p>
+                                    <small>
+                                        Every browser in the world understands HTML. From Chrome to Safari, Firefox to Edge - HTML is the universal standard reaching billions of users.
+                                    </small>
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                 </table>
+                 </td>
+                
+                <!--card3-->
+                <td width="33%" valign="top">
+                    <table width="100%" cellpadding="20" border="2">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <h2>📱</h2>
+                                    <h3>Mobile App Development</h3>
+                                    <p>
+                                        <small>
+                                            Hybrid mobile apps untilize HTML principles. understanding HTML opens doors to cross-platfrom mobile development with frameworks.
+                                        </small>
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <!---card 4--->
+                <td width="33%" valign="top">
+                    <table width="100%" cellpadding="20" border="2">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <h2>🔍</h2>
+                                    <h3>SEO & Accessibility</h3>
+                                    <p>
+                                        <small>
+                                            Proper HTML structure helps search engines understand your content. Semantic HTML makes websites accessible to people with disabilities
+                                        </small>
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+               <!--card 5-->
+               <td width="33%" valign="top">
+                   <table width="100%" cellpadding="20" border="2">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h2>📧</h2>
+                                <h3>Email Marketing</h3>
+                                <p>
+                                    <small>
+                                        Beautiful making emails form Apple, Amazon, Netfli are built using HTML. Email template developmet is a specialized, in-demand skill.
+                                    </small>
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                   </table>
+               </td>
+               <!--card6-->
+               <td width="33%" valign="top">
+                 <table width="100%" cellpadding="20" border="2">
+                    <tbody>
+                        <tr>
+                            <td>
+                            <h2>💰</h2>
+                            <h3>High-Paying Career</h3>
+                            <p> 
+                                <small>
+                                Web developers in India earn rs5-25 LPA on average.Starting with HTML is yout first step towards a lucrative career in tech!
+                                </small>
+                            </p>
+                        </td>
+                    </tbody>
+                 </table>
+               </td>
+            </tr>
+           </tbody>
+        </table>
+    </center>
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <!--projects section-->
+    <a name="projects"></a>
+    <center>
+        <h4>--- SHOWCASE ---</h4>
+        <h1>Projects have build</h1>
+        <br>
+        <table width="80%" cellpadding="20" cellspacing="10" border="1">
+            <tbody>
+                <tr>
+                    <td width="33%" valign="top" align="center">
+                        <h2> Personal Portfolio Website</h2>
+                        <p>
+                            <small>
+                           "Personal portfolio built with HTML, CSS, and JavaScript, showcasing my projects, skills, and experience with a responsive and interactive design." 
+                            </small> 
+                        </p>
+                        <a href="./Day03/index.html"><b>[ View Project ]</b></a> 
+                    </td>
+                    <td width="33%" valign="top" align="center">
+                        <h2> Multimedia Blog</h2>
+                        <p>
+                           <small>
+                            "A multimedia blog built with HTML, CSS, and JavaScript, featuring images, videos, and interactive elements to engage readers."
+                           </small>
+                        </p>
+                        <a href="./Day01/index.html"><b>[ View Project ]</b></a>
+                    </td>
+                    <td width="33%" valign="top" align="center">
+                        <h2> Course Time Table</h2>
+                        <p>
+                            <small>
+                            "A course timetable built with HTML and CSS, providing a clear and organized schedule for students to follow."
+                            </small>
+                        </p>
+                        <a href="./Day04/index.html"><b>[ View Project ]</b></a>
+                    </td>
+                </tr>
+                 <td width="33%" valign="top" align="center">
+                        <h2> Developer Portfolio</h2>
+                        <p>
+                            <small>
+                            "A developer portfolio built with HTML, CSS, and JavaScript, showcasing my coding projects, skills, and experience with a modern and responsive design."
+                            </small>
+                        </p>
+                        <a href="/project4"><b>[ View Project ]</b></a>
+                    </td>
+                    <td width="33%" valign="top" align="center">
+                        <h2> Travel Guide</h2>
+                        <p>
+                            <small>
+                            "A travel guide built with HTML, CSS, and JavaScript, providing information on popular destinations and travel tips."
+                            </small>
+                        </p>
+                        <a href="./Travelguide.html"><b>[ View Project ]</b></a>
+                    </td>
+                    <td width="33%" valign="top" align="center">
+                        <h2> Registration Form</h2>
+                        <p>
+                            <small>
+                            "A registration form built with HTML and CSS, providing a user-friendly interface for users to sign up for an event or service."
+                            </small>
+                        </p>
+                        <a href="./Day06/course.html"><b>[ View Project ]</b></a>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </center>
+    
+        <!--trainer section-->
+        <a name="trainer"></a>
+        <br>
+        <br>
+        <center>
+           <table width="70%" cellpadding="50"  border="3">
+            <tbody>
+                <tr>
+                    <td align="center">
+                         <h4>--- MEET THE TRAINER ---</h4>
+                             <h1>Meet Harshit Sir</h1>
+                                <br>
+                             <h2> Trainer Harshit Sir</h2>
+                             <p>
+                               <i> With years of experience in web development and a passion for teaching, </i>
+                               </p>
+                                <br> 
+                               <p> Harshit Sir has helped hundreds of students begin their journey in web development.
+                                <br>
+                                His pratical approach, real-world examples, and patient guidance make learning 
+                                <br>
+                                HTML an enjoyable and rewarding experience.
+                             </p>
+                             <br>
+                             <table cellpadding="25" cellspacing="10" border="1">
+                             <tbody>
+                                 <tr>
+                                    <td align="center">
+                                        <h2>500+</h2>
+                                        <small>Students Trained</small>
+                                    </td>
+                                    <td align="center">
+                                        <h2>5+</h2>
+                                        <small>Years of Experience</small>
+                                        </td>
+                                    <td align="center">
+                                        <h2>4.9⭐</h2>
+                                        <small>Student Rating</small>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </center> 
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <!--call to action-->
+    <center>
+        <h1>Ready to Start Your Web Development Journey?</h1>
+        <p>
+            Join Tap Academy today and learn HTML from Trainer Harshit Sir.
+            <br> Build real-world projects, gain practical skills, and kickstart your career in web development!
+           <br>
+           <h2>
+            <a href="#projects">🚀Explore My Projects</a>
+           </h2> 
+    </center>
+        </p>
+        <br>
+        <br>
+       <hr width="80%">
+         <br>
+         <br>
+         <!--tap academy-->
+         <a name="website"></a>         
+    
+    <center>
+        <h4>--- ABOUT TAP ACADEMY ---</h4>
+        <h1>Offical TAP ACADEMY Website</h1>
+        <p>
+            Visit the official website to explore courses and more;
+        </p>
+    </center>
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+    <!--campus location-->
+    <a name="location"></a>
+    <center>
+        <h4> --- FIND US ---</h4>
+        <h1> TAP Academy -BTM layout campus</h1>
+        <p>Find us on the map:</p>
+        <br>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.866285811296!2d77.60805687507552!3d12.916314487393977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d6411bbb945%3A0x884e5e751a18bc1!2sTAP%20ACADEMY%20BTM!5e0!3m2!1sen!2sin!4v1770090254097!5m2!1sen!2sin" width="600" height="450" class="map-iframe" allowfullscreen="" title="TAP Academy"></iframe>
+    </center>
+    <br>
+    <br>
+    <hr width="80%">
+    <br>
+    <br>
+        <!--youtube playlist-->
+        <a name="playlist"></a>
+            <h4> --- LEARN WITH US ---</h4>
+            <h1>Javascript Course Playlist</h1>
+            <p>
+                Watch Tap Academy's complete JavaScript series right here:
+            </p>
+           <iframe width="560" height="315" src="https://www.youtube.com/embed/UhprM4WsZ2I?si=Sg8D3VMStjm7Z5ke" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>        </center>
+        <br>
+        <br>
+        <hr>
+        <!--footer-->
+    <table width="100%"  cellspacing="20" border="0">
+         <tbody>
+            <tr>
+                <td width="33%">
+                     <img src="data:image/png;base64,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" alt=" TAP ACADEMY LOGO" width="70" height="80">
+                     <b align="center">TAP Academy</b>
+                </td>     
+                     <td width="34%" align="center">
+                     <small>
+                        © 2026 TAP Academy. HTML Project by Supriya under the guidance of Trainer Harshit Sir.
+                     </small>
+                    </td>
+                    <td width="33%" align="right">
+                        <a href="#about">About</a>
+                        <a href="#project">Projects</a>
+                        <a href="#trainer">Trainer</a>
+                    </td>
+                
+             </tr>     
+              
+        </tbody>
+     </table>  
+    </body>    
+ </html> -->
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Course</title>
+    <style>
+        .course-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .course-section h4 {
+            letter-spacing: 2px;
+        }
+
+        .course-section iframe {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="course-section">
+        <h4>--- LEARN WITH US ---</h4>
+        <h1>JavaScript Course Playlist</h1>
+        <p>Watch Tap Academy's complete JavaScript series right here:</p>
+
+        <iframe 
+            width="560" 
+            height="315" 
+            src="https://www.youtube.com/embed/UhprM4WsZ2I"
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Course Registration Form</h1>
+    <form>
+      <label for="fname">First Name</label>
+      <input  name="fname" id="text" type="text" placeholder="Ex:Harshit" required maxlength="10"/>
+     <br>
+     <label for="sname">Surname</label>
+     <input type="text" name="fname" id="text" placeholder="Ex:T" maxlength="10"/>
+     <br>
+     <label for="mob">mobile Number</label>
+     <input type="tel" name="mob" id="tel" required maxlength="10"/>
+     <br>
+     <label for="mail">Email</label>
+     <input type="email" name="email" id="email required"/>
+     <br>
+     <label for="pass">Password</label>
+     <input type="password" name="pass" id="password" required/>
+     <br>
+     <label for="cnfpass">Confirm Password</label>
+     <input type="password" name="cnfpass" id="password" required/>
+     <br>
+     <label for="dob">Date Of Birth</label>
+     <input type="date" name="dob" id="date" required/>
+     <br>
+     <label for="age">Age</label>
+     <input type="number" min="18" maxlength="65" name="age" id="number">
+     <br>
+     <label for="gender">Gender</label>
+     <input type="radio" name="gender" id="radio"value="MALE"/><label for="">MALE</label>
+     <input type="radio" name="gender" id="radio" value="FEMALE"/> <label for="">FEMALE</label>
+     <input type="radio" name="gender" id="radio" value="OTHERS"/> <label for="">OTHERS</label>
+     <br>
+     <label for="coun">Country</label>
+     <select name="" id="">
+        <option value="">India</option>
+        <option value="">Iran</option>
+        <option value="">London</option>
+        <option value="">China</option>
+     </select>
+
+     <br>
+     <label for="up">Upload Picture</label>
+     <input type="file"/><br><input type="reset"/>
+     <input type="submit"/>
+     <br>
+     
+     <br>
+      
+    </form>
+    <h3>Course Details</h3>
+    <form>
+        <label for="Course">Select Course</label>
+        <select name="" id="">
+            <option value="">JAVA</option>
+            <option value="">Python</option>
+            <option value="">javascript</option>
+        </select>
+        <br>
+        <label for="of/ol">CLasses</label>
+         <br>
+        <input type="checkbox" name="of/ol" id="checkbox" value="Online"/><label for="Online">Online</label>
+        <input type="checkbox"  name="of/ol" id="checkbox" value="Offline"/><label for="Offline">Offline</label>
+        <br>
+        <input type="submit"/>
+
+    </form>
+</body>
+</html>
